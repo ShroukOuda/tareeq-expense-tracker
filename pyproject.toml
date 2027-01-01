@@ -1,0 +1,17 @@
+[project]
+name = "tareeq-expense-tracker"
+version = "0.1.0"
+description = "Streamlit expense tracker for Tareeq Field Services technicians"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "streamlit>=1.36",
+    "httpx>=0.27",
+    "pydantic>=2.5",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]

@@ -28,23 +28,27 @@ with `httpx`, using the same request shape as the course code.
 
 ## 2. Run it
 
-You need Python 3.10 or newer and a Gemini API key
-(free from <https://aistudio.google.com/apikey>).
+You need Python 3.10 or newer, [uv](https://docs.astral.sh/uv/getting-started/installation/),
+and a Gemini API key (free from <https://aistudio.google.com/apikey>).
+
+Dependencies are declared in `pyproject.toml` and pinned in `uv.lock`, so every
+machine installs exactly the same versions.
 
 ```bash
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-
-pip install -r requirements.txt
+uv sync                        # creates .venv and installs from uv.lock
 
 # copy the example file and put your own key in it
-cp .env.example .env          # Windows: copy .env.example .env
+cp .env.example .env           # Windows: copy .env.example .env
 # then edit .env and set GEMINI_API_KEY=...
 
-streamlit run app.py
+uv run streamlit run app.py
+```
+
+Other commands:
+
+```bash
+uv run pytest -q               # run the tests
+uv add <package>               # add a dependency (updates pyproject.toml and uv.lock together)
 ```
 
 Streamlit opens <http://localhost:8501>. If it does not, open that address
@@ -204,8 +208,8 @@ anything it cannot read becomes a question.
 ├── models.py            the Expense schema, reply parsing, the amount rule
 ├── storage.py           SQLite persistence
 ├── config.py            settings read from the environment
-├── requirements.txt
-├── requirements-dev.txt pytest, for the tests only
+├── pyproject.toml       dependencies, and the dev group for the tests
+├── uv.lock              the exact versions uv installs
 ├── .env.example         shows the variable name, holds no key
 ├── .gitignore
 └── tests/               43 tests, no network and no key needed
@@ -216,8 +220,8 @@ anything it cannot read becomes a question.
 ## 9. Tests
 
 ```bash
-pip install -r requirements-dev.txt
-python -m pytest -q
+uv sync
+uv run pytest -q
 ```
 
 43 tests, all passing. They cover the storage round trip and totals, the refusal
